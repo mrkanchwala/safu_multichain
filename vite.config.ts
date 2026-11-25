@@ -27,7 +27,7 @@ function poolConfig(mode: string) {
 const SITE_KEYS = {
   site: ['name', 'url', 'icon', 'walletconnect_project_id'],
   hero: ['headline', 'accent', 'tagline'],
-  links: ['feedback', 'x', 'telegram', 'github', 'bd_intake'],
+  links: ['feedback', 'x', 'telegram', 'linkedin', 'github', 'bd_intake'],
   chains: ['enabled', 'default'],
 } as const
 // Which chains have an adapter is checked by src/chains/registry.test.ts (one list: the registry).

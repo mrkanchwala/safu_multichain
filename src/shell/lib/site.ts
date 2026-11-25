@@ -5,7 +5,7 @@ declare const __SITE__: SiteConfig;
 export interface SiteConfig {
   site: { name: string; url: string; icon: string; walletconnect_project_id: string };
   hero: { headline: string; accent: string; tagline: string };
-  links: { feedback: string; x: string; telegram: string; github: string; bd_intake: string };
+  links: { feedback: string; x: string; telegram: string; linkedin: string; github: string; bd_intake: string };
   chains: { enabled: string[]; default: string; labels: Record<string, string> };
   /** Shown partners only (vite.config.ts drops `show = false`), in hq/site.toml order. */
   partners: Partner[];

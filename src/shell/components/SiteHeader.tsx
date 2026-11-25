@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { TelegramIcon, XIcon } from "./Icons";
+import { LinkedInIcon, TelegramIcon, XIcon } from "./Icons";
 import { LINKS, LIQUIDITY_HASH } from "../lib/links";
 import type { View } from "../lib/links";
 
@@ -65,6 +65,9 @@ export function SiteHeader({ wallet, view }: { wallet: ReactNode; view: View }) 
             </a>
             <a href={LINKS.telegram} aria-label="SAFU on Telegram" title="Telegram" {...EXT}>
               <TelegramIcon />
+            </a>
+            <a href={LINKS.linkedin} aria-label="SAFU on LinkedIn" title="LinkedIn" {...EXT}>
+              <LinkedInIcon />
             </a>
           </div>
           {wallet}

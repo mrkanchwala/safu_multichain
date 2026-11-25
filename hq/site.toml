@@ -20,6 +20,7 @@ tagline = "A stake that turns stolen crypto into payouts."
 feedback = "https://docs.google.com/forms/d/1qD9IrIkfs39Wupaw5y-zvCS46Ppq4JQiIsRgV9D3s80/viewform"
 x = "https://x.com/safu_staking"
 telegram = "https://t.me/+sza3oozmzzJlNzk0"
+linkedin = "https://www.linkedin.com/company/130804154/"
 github = "https://github.com/mrkanchwala"
 bd_intake = "https://docs.google.com/forms/d/e/1FAIpQLSefYrJjgxzJrHJe59U7BFottI7KrQMwgiq_txmShbxBBmWk9w/viewform"
 
@@ -78,6 +79,14 @@ logo_text = ""
 show = true # OK + logo from Tuna (SuperteamTR), 19 Nov: red "Türkiye" version
 
 [[partners]]
+row = "Security partner"
+name = "Hashlock"
+url = "https://hashlock.com"
+logo = "/partners/hashlock.svg"
+logo_text = ""
+show = true # official 25 Nov (SDF + SAFU + Hashlock group); primary logo green+white transparent SVG from hashlock.com/brand. Row -> "Audited by" once the report is published (audit starts 30 Nov)
+
+[[partners]]
 row = "Built on"
 name = "Stellar"
 url = "https://stellar.org"
@@ -124,14 +133,6 @@ url = "https://kamino.com"
 logo = ""
 logo_text = ""
 show = true
-
-[[partners]]
-row = "Security partner"
-name = "Hashlock"
-url = "https://hashlock.com"
-logo = "/partners/hashlock.svg"
-logo_text = ""
-show = true # official 25 Nov (SDF + SAFU + Hashlock group); primary logo green+white transparent SVG from hashlock.com/brand. Row -> "Audited by" once the report is published (audit starts 30 Nov)
 
 [[partners]]
 row = "As seen in"

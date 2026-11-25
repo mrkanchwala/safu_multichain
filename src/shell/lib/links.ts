@@ -6,6 +6,7 @@ export const LINKS = {
   feedback: SITE.links.feedback,
   x: SITE.links.x,
   telegram: SITE.links.telegram,
+  linkedin: SITE.links.linkedin,
   github: SITE.links.github,
   bdIntake: SITE.links.bd_intake,
 } as const;

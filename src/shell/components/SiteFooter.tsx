@@ -1,4 +1,4 @@
-import { TelegramIcon, XIcon } from "./Icons";
+import { LinkedInIcon, TelegramIcon, XIcon } from "./Icons";
 import { LINKS } from "../lib/links";
 
 const EXT = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -18,6 +18,9 @@ export function SiteFooter() {
             </a>
             <a href={LINKS.telegram} aria-label="SAFU on Telegram" title="Telegram" {...EXT}>
               <TelegramIcon />
+            </a>
+            <a href={LINKS.linkedin} aria-label="SAFU on LinkedIn" title="LinkedIn" {...EXT}>
+              <LinkedInIcon />
             </a>
           </div>
         </div>
@@ -45,6 +48,9 @@ export function SiteFooter() {
             </a>
             <a href={LINKS.telegram} {...EXT}>
               Telegram
+            </a>
+            <a href={LINKS.linkedin} {...EXT}>
+              LinkedIn
             </a>
             <a href={LINKS.feedback} {...EXT}>
               Feedback
