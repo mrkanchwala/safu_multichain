@@ -126,12 +126,12 @@ logo_text = ""
 show = true
 
 [[partners]]
-row = "Audited by"
+row = "Security partner"
 name = "Hashlock"
 url = "https://hashlock.com"
-logo = ""
+logo = "/partners/hashlock.svg"
 logo_text = ""
-show = false # only once the audit partner is officially locked (B20); logo from hashlock.com/brand Drive
+show = true # official 25 Nov (SDF + SAFU + Hashlock group); primary logo green+white transparent SVG from hashlock.com/brand. Row -> "Audited by" once the report is published (audit starts 30 Nov)
 
 [[partners]]
 row = "As seen in"
