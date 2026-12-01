@@ -29,6 +29,8 @@ const SITE_KEYS = {
   hero: ['headline', 'accent', 'tagline'],
   links: ['feedback', 'x', 'telegram', 'linkedin', 'github', 'bd_intake'],
   chains: ['enabled', 'default'],
+  scan: ['label', 'placeholder', 'button', 'button_running', 'protocol_open', 'protocol_close', 'protocol_placeholder',
+    'small_print', 'yes', 'no', 'unsure', 'cover_line', 'protocol_note', 'protocol_link', 'errors'],
 } as const
 // Which chains have an adapter is checked by src/chains/registry.test.ts (one list: the registry).
 const PARTNER_KEYS = ['row', 'name', 'url', 'logo', 'logo_text', 'show'] as const

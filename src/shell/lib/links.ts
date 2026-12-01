@@ -28,6 +28,10 @@ export function viewFromHash(hash: string): View {
   return "main";
 }
 
+// The hero scan bar (M34): "#scan" scrolls to it and focuses the box (X campaign links). A main-page section.
+export const SCAN_ID = "scan";
+export const SCAN_HASH = `#${SCAN_ID}`;
+
 // One FAQ answer, linked from the stake panel (B19): "#faq/<id>" opens the FAQ at that answer.
 export const FAQ_ANSWER = { whichWallet: "which-wallet", addCovered: "add-covered" } as const;
 

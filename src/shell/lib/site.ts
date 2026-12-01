@@ -7,8 +7,28 @@ export interface SiteConfig {
   hero: { headline: string; accent: string; tagline: string };
   links: { feedback: string; x: string; telegram: string; linkedin: string; github: string; bd_intake: string };
   chains: { enabled: string[]; default: string; labels: Record<string, string> };
+  scan: ScanCopy;
   /** Shown partners only (vite.config.ts drops `show = false`), in hq/site.toml order. */
   partners: Partner[];
+}
+
+/** Hero scan bar copy (hq/site.toml [scan]). `errors` maps a backend refusal code to its line. */
+export interface ScanCopy {
+  label: string;
+  placeholder: string;
+  button: string;
+  button_running: string;
+  protocol_open: string;
+  protocol_close: string;
+  protocol_placeholder: string;
+  small_print: string;
+  yes: string;
+  no: string;
+  unsure: string;
+  cover_line: string;
+  protocol_note: string;
+  protocol_link: string;
+  errors: Record<string, string>;
 }
 
 export interface Partner {

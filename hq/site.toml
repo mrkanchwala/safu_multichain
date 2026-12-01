@@ -16,6 +16,32 @@ headline = "Stake once."
 accent = "Crypto stolen? Code pays up to 15x."
 tagline = "A stake that turns stolen crypto into payouts."
 
+# Public scan bar in the hero (M34, B47 item 8; placement: outputs/2026-12-01_marketing-campaign-safu-public-scanner-placement.md).
+# One box, the tx hash; the backend reads the chain and finds the wallet that lost. No stake button: the
+# headline and the stake box below it make that ask.
+[scan]
+label = "Was it a theft? Paste the transaction to check."
+placeholder = "Paste a transaction hash"
+button = "Scan"
+button_running = "Scanning..."
+protocol_open = "Protocol hack?"
+protocol_close = "Scan a wallet theft instead"
+protocol_placeholder = "Protocol address"
+small_print = "Reads mainnet transactions on Ethereum, Solana and Stellar, gives a few free scans a day and stores no IP."
+yes = "Looks like theft"
+no = "Doesn't look like theft."
+unsure = "Not sure."
+cover_line = "Cover counts for thefts after you stake and cover the wallet."
+protocol_note = "Protocol scans are detection only."
+protocol_link = "Run a protocol? Talk to us"
+
+# Backend refusal codes -> what the visitor reads.
+[scan.errors]
+PUBLIC_SCAN_LIMIT = "You've used today's free scans. Come back tomorrow."
+PUBLIC_SCAN_BUSY_TODAY = "Today's free scans are used up. Come back tomorrow."
+BUSY = "The scanner is busy. Try again in a minute."
+SCAN_UNAVAILABLE = "The scanner is unavailable right now. Try again later."
+
 [links]
 feedback = "https://docs.google.com/forms/d/1qD9IrIkfs39Wupaw5y-zvCS46Ppq4JQiIsRgV9D3s80/viewform"
 x = "https://x.com/safu_staking"

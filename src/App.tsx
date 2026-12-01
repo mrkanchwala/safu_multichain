@@ -6,8 +6,9 @@ import { PartnersSection } from "./shell/components/PartnersSection";
 import { Whitepaper } from "./shell/components/Whitepaper";
 import { Protocols } from "./shell/components/Protocols";
 import { Faq } from "./shell/components/Faq";
+import { ScanBar } from "./shell/components/ScanBar";
 import { SITE } from "./shell/lib/site";
-import { scrollToFaqAnswer, viewFromHash } from "./shell/lib/links";
+import { SCAN_ID, scrollToFaqAnswer, viewFromHash } from "./shell/lib/links";
 import type { View } from "./shell/lib/links";
 import type { ChainAdapter, PoolTab } from "./chains/types";
 
@@ -23,7 +24,7 @@ const TABS: { id: PoolTab; label: string }[] = [
 ];
 
 // Sections of the main page that have their own nav link (the hash stays on the main view).
-const MAIN_SECTIONS = ["about", "partners"];
+const MAIN_SECTIONS = ["about", "partners", SCAN_ID];
 
 /** URL hash → page (#faq, #whitepaper, #protocols), so explainer pages can be linked and back works. */
 function useHashView(): [View, (v: View) => void] {
@@ -146,6 +147,7 @@ export default function App({ adapter }: { adapter: ChainAdapter }) {
             <em>{SITE.hero.accent}</em>
           </h1>
           <p className="hero-tagline">{SITE.hero.tagline}</p>
+          <ScanBar />
           <ChainSwitcher current={adapter.id} />
           <Hero />
           <div className="hero-links">
