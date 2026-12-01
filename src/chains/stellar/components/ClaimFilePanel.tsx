@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useClient } from "../lib/client";
 import type { AppClient } from "../lib/client";
-import { checkClaim, fileClaim } from "../lib/claimApi";
+import { checkClaim, fileClaim, requestReview } from "../lib/claimApi";
 import type { CheckClaimResult, ClaimEntry, FileClaimResult } from "../lib/claimApi";
 import { CHAINS, EVM_CHAIN_KEY } from "../lib/network";
 
@@ -33,6 +33,8 @@ export function ClaimFilePanel() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<FileClaimResult | null>(null);
   const [check, setCheck] = useState<CheckClaimResult | null>(null);
+  const [contact, setContact] = useState("");
+  const [reviewSent, setReviewSent] = useState(false);
 
   const valid = !!staker && rows.every((r) => r.txHash.trim().length > 0);
 
@@ -41,6 +43,7 @@ export function ClaimFilePanel() {
     setResult(null);
     setCheck(null);
     setError(null);
+    setReviewSent(false);
   }
 
   async function runCheck() {
@@ -52,6 +55,21 @@ export function ClaimFilePanel() {
     try {
       const entries: ClaimEntry[] = rows.map((r) => ({ chain: r.chain, txHash: r.txHash }));
       setCheck(await checkClaim(client, staker, entries));
+    } catch (e) {
+      setError(toFriendlyError(e).message);
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  async function askForReview() {
+    if (!staker || !check) return;
+    setRunning(true);
+    setError(null);
+    try {
+      const refused = check.results.filter((r) => r.status !== "accepted").map((r) => ({ chain: r.chain, txHash: r.txHash }));
+      await requestReview(client, staker, refused.length ? refused : rows, contact);
+      setReviewSent(true);
     } catch (e) {
       setError(toFriendlyError(e).message);
     } finally {
@@ -72,7 +90,7 @@ export function ClaimFilePanel() {
       setCheck(null);
     } catch (e) {
       // Something changed since the check (a scan, a price): nothing was filed.
-      setError(`${toFriendlyError(e).message} Nothing was filed. Check the drains again.`);
+      setError(`${toFriendlyError(e).message} Nothing was filed. Check the transactions again.`);
       setCheck(null);
     } finally {
       setRunning(false);
@@ -80,18 +98,20 @@ export function ClaimFilePanel() {
   }
 
   function rowLine(i: number, status: string, code: string | null): string {
-    const n = rows.length > 1 ? `Drain ${i + 1}` : "This drain";
+    const n = rows.length > 1 ? `Transaction ${i + 1}` : "This transaction";
     if (status === "accepted") return `${n}: accepted.`;
     if (status === "not_accepted") return `${n}: not accepted.`;
     if (status === "fix_input") return `${n}: ${toFriendlyError(new Error(code ?? "")).message}`;
+    if (status === "held") return `${n}: needs a person to check it.`;
     return `${n}: we couldn't check it right now. Try again shortly.`;
   }
 
   const OUTCOME_LINE: Record<string, string> = {
-    none_accepted: "None of these drains were accepted, so there's nothing to file.",
-    fix_input: "Fix the drains marked below, then check again.",
-    try_later: "Some drains couldn't be checked right now. Try again shortly, so none of them is left out.",
-    incoherent: "These drains don't look like one incident. List only drains from the same incident.",
+    none_accepted: "None of these was accepted as a theft, so there's nothing to file.",
+    fix_input: "Fix the transactions marked below, then check again.",
+    held: "This one needs a person to check it. Send it to the team below and we'll get back to you.",
+    try_later: "Some transactions couldn't be checked right now. Try again shortly, so none is left out.",
+    incoherent: "These don't look like one theft. List only transactions from the same theft.",
     refused: "This claim can't be filed.",
   };
 
@@ -110,7 +130,7 @@ export function ClaimFilePanel() {
       {rows.map((r, i) => (
         <div key={i} className="field-group">
           <div className="field-label">
-            <span>Drain {rows.length > 1 ? i + 1 : ""}: chain</span>
+            <span>Transaction {rows.length > 1 ? i + 1 : ""}: chain</span>
             {rows.length > 1 ? (
               <button className="details-link" onClick={() => setRows((cur) => cur.filter((_, j) => j !== i))}>remove</button>
             ) : <span>&nbsp;</span>}
@@ -127,7 +147,7 @@ export function ClaimFilePanel() {
             ))}
           </div>
           <div className="field-input">
-            <input placeholder="Drain transaction hash" value={r.txHash} onChange={(e) => setRow(i, { txHash: e.target.value })} />
+            <input placeholder="Theft transaction hash" value={r.txHash} onChange={(e) => setRow(i, { txHash: e.target.value })} />
           </div>
         </div>
       ))}
@@ -135,18 +155,18 @@ export function ClaimFilePanel() {
       {rows.length < MAX_DRAINS ? (
         <button className="secondary-action" style={{ width: "100%", marginBottom: 12 }}
           onClick={() => setRows((cur) => [...cur, { chain: cur[cur.length - 1].chain, txHash: "" }])}>
-          + Add another drain (same incident) · {rows.length}/{MAX_DRAINS}
+          + Add another transaction (same theft) · {rows.length}/{MAX_DRAINS}
         </button>
       ) : null}
 
       <div className="ramp-disclosure" style={{ marginBottom: 12 }}>
-        One claim per stake. List every drain from the same incident (up to {MAX_DRAINS}, any chains):
+        One claim per stake. List every transaction from the same theft (up to {MAX_DRAINS}, any chains):
         each is matched to one of your covered wallets, and the loss, hack time and tier are read from
         the chains, never typed in. The total payout never exceeds your tier's ceiling.
       </div>
 
       <button className="primary-action" disabled={!valid || running} onClick={runCheck}>
-        {running && !check ? "Checking the drains..." : "Check drains"}
+        {running && !check ? "Checking..." : "Check transactions"}
       </button>
 
       {check ? (
@@ -156,7 +176,7 @@ export function ClaimFilePanel() {
               {accepted.length === check.results.length
                 ? `All ${accepted.length} accepted.`
                 : `${accepted.length} of ${check.results.length} accepted. The others won't be part of this claim.`}{" "}
-              Once filed, a claim is final: drains can't be added or changed later.
+              Once filed, a claim is final: transactions can't be added or changed later.
             </div>
           ) : (
             <div className="tx-status error">
@@ -171,11 +191,26 @@ export function ClaimFilePanel() {
             </ul>
           ) : null}
           {check.outcome === "refused" || check.outcome === "none_accepted" || check.outcome === "incoherent" ||
-          check.results.some((r) => r.status === "not_accepted") ? (
+          check.outcome === "held" || check.results.some((r) => r.status === "not_accepted" || r.status === "held") ? (
             // Founder 2026-10-30: every refusal points to the team for more info. Info only: the
             // team explains, it never re-checks a drain by hand to get it paid.
             <div className="ramp-disclosure" style={{ marginTop: 8 }}>
-              Want to know more? <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer">Ask the SAFU team on Telegram</a>.
+              {reviewSent ? (
+                <>Sent to the SAFU team. A person will look at it and reply on Telegram.</>
+              ) : (
+                <>
+                  Think we got it wrong? Ask a person to look at it.
+                  <div className="field-input" style={{ margin: "8px 0" }}>
+                    <input placeholder="Your Telegram handle (optional)" value={contact} onChange={(e) => setContact(e.target.value)} />
+                  </div>
+                  <button className="secondary-action" disabled={running} onClick={askForReview}>
+                    {running ? "Sending..." : "Request a human review"}
+                  </button>
+                  <div style={{ marginTop: 8 }}>
+                    Or <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer">ask the SAFU team on Telegram</a>.
+                  </div>
+                </>
+              )}
             </div>
           ) : null}
           {check.outcome === "ready" ? (

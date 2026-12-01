@@ -121,17 +121,8 @@ const OWN_MESSAGES = [
   "No transactions given",
 ];
 
-/** Program errors, plus the covered-wallet history floors with their numbers kept
- *  (backend tier_common.check_eligible). */
+/** Program errors. Refusals arrive as a bare code (B50, 1 Dec), so no backend detail is parsed here. */
 function special(raw: string): string | undefined {
-  const txs = /WALLET_INELIGIBLE: covered wallet had (\d+) transactions at the hack; at least (\d+)/.exec(raw);
-  if (txs) {
-    return `This wallet had only ${txs[1]} transactions before the hack. A covered wallet needs at least ${txs[2]}, so this loss can't be paid.`;
-  }
-  const age = /WALLET_INELIGIBLE: covered wallet was (\d+)d old at the hack; at least (\d+) days/.exec(raw);
-  if (age) {
-    return `This wallet was only ${age[1]} days old at the hack. A covered wallet must be at least ${age[2]} days old, so this loss can't be paid.`;
-  }
   const program = /PROGRAM_ERROR:(\w+)/.exec(raw);
   return program ? (PROGRAM_ERRORS[program[1]] ?? OUR_SIDE) : undefined;
 }

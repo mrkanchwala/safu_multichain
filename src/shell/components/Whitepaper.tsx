@@ -41,12 +41,11 @@ export function Whitepaper({ onBack }: { onBack: () => void }) {
       <div className="wp">
         <Slide id="wp-summary" title="Summary">
           <p>
-            SAFU is a shared pool that pays people back when crypto is stolen from their wallets or their loans are
-            liquidated at a price that wasn't real. Stakers put money into a pool and register the wallets they want
+            SAFU is a shared pool that pays people back when crypto is stolen from their wallets. Stakers put money into a pool and register the wallets they want
             covered, on the pool's own chain or on other chains it supports. If crypto is stolen from one of those
             wallets, the pool pays automatically, up to 15 times the stake and capped at the real loss. The rules that
             decide a payout are written into the contract and the claim checks, and nobody votes on claims. Today SAFU
-            pays back crypto stolen from wallets; cover for thefts from protocols comes next.
+            pays back crypto stolen from wallets, and our scanner also detects protocol hacks.
           </p>
         </Slide>
 
@@ -55,8 +54,7 @@ export function Whitepaper({ onBack }: { onBack: () => void }) {
             Every week, people have crypto stolen through phishing links, malicious token approvals and stolen keys. When it
             happens, the options are thin. A wallet provider or exchange might look at the case, or a committee might
             vote on it weeks later, and the rules they use are rarely published, so most people only learn whether
-            they'll be paid long after the loss. Lending has the same gap: when a loan is liquidated on a price that
-            was never real, the borrower usually absorbs the loss alone. SAFU exists so that the answer is known
+            they'll be paid long after the loss. SAFU exists so that the answer is known
             before the loss happens, with fixed rules published in advance and applied the same way to everyone.
           </p>
         </Slide>
@@ -71,8 +69,8 @@ export function Whitepaper({ onBack }: { onBack: () => void }) {
 
         <Slide id="wp-covered" title="What's covered">
           <p>
-            SAFU covers four kinds of loss, and all four go through the same claim path and the same ceilings. Each pool
-            lists its chains and assets in its app.
+            SAFU covers these kinds of theft, and all of them go through the same claim path and the same ceilings.
+            Each pool lists its chains and coins in its app.
           </p>
           <div className="table-scroll">
             <table className="mini-table">
@@ -94,15 +92,25 @@ export function Whitepaper({ onBack }: { onBack: () => void }) {
                   <td>Your private key or seed phrase was stolen and used to empty the wallet.</td>
                 </tr>
                 <tr>
-                  <td>Wrongful liquidation</td>
-                  <td>
-                    A loan held in a covered wallet was liquidated at a price that wasn't real, checked against independent
-                    market price history (the exact window and threshold stay private).
-                  </td>
+                  <td>Sandwich attack</td>
+                  <td>A bot traded around your swap and took the difference.</td>
+                </tr>
+                <tr>
+                  <td>Lookalike address</td>
+                  <td>You sent funds to an address someone planted to look like one you use.</td>
+                </tr>
+                <tr>
+                  <td>Account takeover</td>
+                  <td>Someone took control of your wallet or smart account (EIP-7702) and moved your funds.</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p>
+            Not covered: balances an exchange or app holds for you, NFTs, memecoins and coins the pool doesn't list,
+            transfers you were forced to make, payments an AI agent was tricked into sending, and balances hidden
+            inside privacy pools.
+          </p>
         </Slide>
 
         <Slide id="wp-tiers" title="Coverage and tiers">
@@ -164,8 +172,7 @@ export function Whitepaper({ onBack }: { onBack: () => void }) {
             let the thief sign too.
           </p>
           <p>
-            The scanner then reads each theft or liquidation transaction on its own chain and prices a theft with an on-chain
-            price oracle, and a liquidation with independent market price history. If the claim checks out, the oracle signs the result. The
+            The scanner then reads each theft transaction on its own chain and prices it with an on-chain price oracle. If the claim checks out, the oracle signs the result. The
             oracle key sits in a cloud key-management service and never leaves it. The scoring details stay private,
             because publishing them would make the checks easier to game. The time rules above are public.
           </p>
@@ -182,11 +189,11 @@ export function Whitepaper({ onBack }: { onBack: () => void }) {
                 </tr>
                 <tr>
                   <td>Rejecting any payout above the ceiling</td>
-                  <td>Scanning the theft or liquidation transaction</td>
+                  <td>Scanning the theft transaction</td>
                 </tr>
                 <tr>
                   <td>Checking the oracle signature</td>
-                  <td>Price reads and the wrongful-liquidation check</td>
+                  <td>Price reads, and a person checks claims the data can't settle</td>
                 </tr>
                 <tr>
                   <td>New-stake hold, cooldown, payout stream</td>

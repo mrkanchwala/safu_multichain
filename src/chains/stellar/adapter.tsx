@@ -24,7 +24,7 @@ function Hero() {
     <p>
       A shared USDC pool on Stellar. Register a wallet on Ethereum, Solana or
       Stellar, and if crypto is stolen from it through phishing, an approval exploit or a
-      stolen key, or a loan in it is liquidated at a price that wasn't real, the payout lands
+      stolen key, the payout lands
       automatically, in USDC.
     </p>
   );

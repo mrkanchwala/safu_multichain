@@ -21,18 +21,39 @@ const GROUPS: { id: string; title: string; items: Item[] }[] = [
       },
       {
         key: "losses",
-        q: "What kind of losses are covered?",
-        a: "Theft from a covered wallet: phishing, a malicious token approval, or a stolen private key or seed phrase. Some pools also cover a wrongful liquidation of a loan held in a covered wallet. Each pool lists the chains and assets it covers in its app.",
+        q: "What kind of theft is covered?",
+        a: (
+          <>
+            Crypto stolen from a covered wallet. Paid today:
+            <ul>
+              <li>Phishing: you signed something on a fake site or app</li>
+              <li>A bad token approval or permit</li>
+              <li>A stolen private key or seed phrase</li>
+              <li>A sandwich attack on your swap</li>
+              <li>A lookalike-address scam, when the chain shows someone planted the lookalike</li>
+              <li>A smart-account takeover (EIP-7702)</li>
+              <li>Control of the wallet handed to a thief</li>
+              <li>AI agent wallets robbed in any of these ways</li>
+            </ul>
+            Stolen coins still count if the thief swapped or bridged them, and a bridged one gets a quick check by a
+            person first. Each pool lists the chains and coins it covers in its app.
+          </>
+        ),
       },
       {
-        key: "liquidation",
-        q: "What is a wrongful liquidation?",
-        a: "It's when a loan you hold on a lending market is liquidated at a price that wasn't real, for example because the market's price feed was pushed off for a moment. We check the price the lending market used against independent market price history. If it was far off, the liquidation counts as a covered loss. A liquidation caused by a real price move isn't covered, and the exact window and threshold stay private so the check can't be gamed.",
+        key: "notCovered",
+        q: "What isn't covered?",
+        a: "Balances an exchange or app holds for you, NFTs, memecoins and coins the pool doesn't list, transfers you were forced to make, payments an AI agent was tricked into sending, and balances hidden inside privacy pools.",
+      },
+      {
+        key: "protocolHacks",
+        q: "Do you cover protocol hacks?",
+        a: "Our scanner detects six kinds: oracle price manipulation, admin key abuse, a break in a pool's math, a flash loan used to take over governance, a stolen protocol key, and a fake bridge message. A protocol can also stake and cover its hot wallets like anyone else.",
       },
       {
         key: "decides",
         q: "Who decides whether I get paid?",
-        a: "The rules decide: our scanner checks the transaction on the chain it happened on, the oracle signs the result, and the pool contract checks that signature against its own limits before anything moves. The same transaction gets the same answer every time, and nobody votes on it.",
+        a: "The rules decide: our scanner checks the transaction on the chain it happened on, the oracle signs the result, and the pool contract checks that signature against its own limits before anything moves. The same transaction gets the same answer every time, and nobody votes on it. Most claims pay automatically. A claim the data can't settle goes to a person on the team, instead of being paid or refused on a guess.",
       },
     ],
   },
@@ -84,6 +105,11 @@ const GROUPS: { id: string; title: string; items: Item[] }[] = [
         a: "Open the File a claim tab within the pool's claim window and paste the theft transaction. If you were hit more than once, put every theft transaction in the same claim.",
       },
       {
+        key: "refused",
+        q: "What if my claim is refused?",
+        a: "Ask for a human review in the claim tab. A person on the team looks at it and replies on Telegram.",
+      },
+      {
         key: "howLong",
         q: "How long until I'm paid?",
         a: "A claim on a new stake is recorded at its full amount and held until the stake has been in the pool long enough. After that you approve the claim yourself, a short cooldown runs, and the payout streams to you, which you collect in the Collect payout tab. Payouts are automatic: nobody votes on them.",
@@ -122,7 +148,12 @@ const GROUPS: { id: string; title: string; items: Item[] }[] = [
       {
         key: "fake",
         q: "What happens if someone files a fake claim?",
-        a: "A claim found to be fraudulent can be cancelled with those two keys, and the stake behind it is then locked.",
+        a: "Staged thefts, and thefts linked back to the person claiming, are refused. A fake that gets through can be cancelled with two keys. If its payout had already started, the stake behind it is locked for a year.",
+      },
+      {
+        key: "guarantee",
+        q: "Is a payout guaranteed?",
+        a: "No payout is guaranteed. Payouts follow the rules, and a scanner can be fooled, so every approved claim has a cooldown in which the team can cancel one found to be fake.",
       },
     ],
   },
@@ -189,7 +220,7 @@ export function Faq({ onBack }: { onBack: () => void }) {
             return (
               <div className="faq-item" key={it.key} id={it.id ? `faq-a-${it.id}` : undefined}>
                 <h3>{it.q}</h3>
-                <p>{it.a}</p>
+                <div className="faq-answer">{it.a}</div>
               </div>
             );
           })}

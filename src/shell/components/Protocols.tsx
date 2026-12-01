@@ -4,13 +4,17 @@ import { LIQ } from "../liquidity/config";
 
 // Whitelabel (Model 1) page for partners. Same content as safustaking.com/protocols.html,
 // rewritten for the multichain build and styled like the FAQ.
+
+// Founder 1 Dec (M27 option b): the ecosystem pool pays protocols, so its copy goes live together
+// with protocol claim wiring (B47 item 9). Flip to true in that release, never before.
+const PROTOCOL_PAYOUTS_LIVE = false;
 const SECTIONS: { id: string; label: string; title: string; intro: string; items: { t: string; d: string }[] }[] = [
   {
     id: "pr-platforms",
     label: "For platforms",
     title: "Protect your own users' wallets.",
     intro:
-      "You hold your users' funds, or your users hold their own wallet through your product. A verified theft or wrongful liquidation triggers an automatic payout, up to a set multiple of the stake, sized to the wallet's risk tier and never more than the loss itself.",
+      "You hold your users' funds, or your users hold their own wallet through your product. A verified theft triggers an automatic payout, up to a set multiple of the stake, sized to the wallet's risk tier and never more than the loss itself.",
     items: [
       {
         t: "Your pool, your brand.",
@@ -18,7 +22,7 @@ const SECTIONS: { id: string; label: string; title: string; intro: string; items
       },
       {
         t: "Wallet thefts covered.",
-        d: "Phishing, approval exploits, key compromise and wrongful liquidations are how users actually lose money, and the pool covers them whether a person or an autonomous agent runs the wallet.",
+        d: "Phishing, bad approvals, stolen keys and lookalike-address scams are how users actually lose money, and the pool covers them whether a person or an autonomous agent runs the wallet.",
       },
       {
         t: "No vote, no claim form.",
@@ -33,17 +37,17 @@ const SECTIONS: { id: string; label: string; title: string; intro: string; items
   {
     id: "pr-ecosystems",
     label: "For ecosystems",
-    title: "Next: protect the protocols in your ecosystem.",
+    title: "Protect the protocols in your ecosystem.",
     intro:
-      "Planned next. A chain or a foundation will be able to deploy one level up, with a pool that covers the protocols built on its ecosystem. It works like a reserve ratio: when a protocol in the pool is hacked, the payout would go to the protocol itself, deterministically and fast, so it can absorb the loss and keep honoring withdrawals. Their end-users are protected because the protocol stays solvent.",
+      "A chain or a foundation can deploy one level up, with a pool that covers the protocols built on its ecosystem. It works like a reserve ratio: when a protocol in the pool is hacked, the payout goes to the protocol itself, deterministically and fast, so it can absorb the loss and keep honoring withdrawals. Their end-users are protected because the protocol stays solvent.",
     items: [
       {
         t: "Stops a bank run before it starts.",
         d: "The payout lands fast enough that the protocol keeps honoring withdrawals, so its users never see a locked balance.",
       },
       {
-        t: "Protocol thefts, next.",
-        d: "Oracle and governance manipulation: the attacks an audit looks for, to be covered for the day one slips through.",
+        t: "Protocol hacks covered.",
+        d: "Oracle manipulation, admin key abuse, a break in a pool's math, a governance takeover, a stolen protocol key or a fake bridge message: the attacks an audit looks for, covered for the day one slips through.",
       },
       {
         t: "Member protocols stake in too.",
@@ -78,10 +82,12 @@ const SECTIONS: { id: string; label: string; title: string; intro: string; items
   },
 ];
 
+const SHOWN = SECTIONS.filter((s) => PROTOCOL_PAYOUTS_LIVE || s.id !== "pr-ecosystems");
+
 export function Protocols({ onBack }: { onBack: () => void }) {
   return (
     <DetailsLayout
-      sections={[...SECTIONS.map((s) => ({ id: s.id, label: s.label })), { id: "pr-contact", label: "Get in touch" }]}
+      sections={[...SHOWN.map((s) => ({ id: s.id, label: s.label })), { id: "pr-contact", label: "Get in touch" }]}
       cross={{ label: "Read the whitepaper →", href: "#whitepaper" }}
       onBack={onBack}
     >
@@ -89,14 +95,14 @@ export function Protocols({ onBack }: { onBack: () => void }) {
         <h1>Run this pool under your own name.</h1>
         <div className="sub-line">
           SAFU gives protocols, consumer dApps and platforms holding user funds a way to protect their users,
-          people or autonomous agents alike, from crypto theft (phishing, approval exploits, key compromise) and
-          wrongful liquidations. Planned next: an ecosystem will be able to deploy the same pool one level up and
-          protect the protocols built on it: when one is hacked, the payout would go to the protocol itself, fast enough to stop a bank run
-          before it starts. Neither flow has a vote or a claim form, because the contract enforces the payout rule
-          itself.
+          people or autonomous agents alike, from crypto theft (phishing, approval exploits, key compromise).
+          {PROTOCOL_PAYOUTS_LIVE
+            ? " An ecosystem can also deploy the same pool one level up and protect the protocols built on it: when one is hacked, the payout goes to the protocol itself, fast enough to stop a bank run before it starts."
+            : null}{" "}
+          There's no vote or claim form, because the contract enforces the payout rule itself.
         </div>
       </div>
-      {SECTIONS.map((s) => (
+      {SHOWN.map((s) => (
         <div className="slide faq-group" id={s.id} key={s.id}>
           <h2>{s.title}</h2>
           <p>{s.intro}</p>

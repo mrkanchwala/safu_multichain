@@ -1175,10 +1175,15 @@ body {
   font-weight: 700;
   margin-bottom: 6px;
 }
-.details-layout .faq-item p {
+.details-layout .faq-answer {
+  color: var(--text-muted);
   font-size: 15px;
-  margin-bottom: 0;
-  max-width: none;
+  line-height: inherit;
+}
+.faq-answer ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 6px 0;
 }
 .details-layout .faq-item a {
   color: var(--text);

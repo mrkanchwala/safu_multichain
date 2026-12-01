@@ -52,31 +52,31 @@ export function ClaimFilePanel() {
       {rows.map((r, i) => (
         <div key={i} className="field-group">
           <div className="field-label">
-            <span>Drain transaction {rows.length > 1 ? i + 1 : ""}</span>
+            <span>Theft transaction {rows.length > 1 ? i + 1 : ""}</span>
             {rows.length > 1 ? (
               <button className="details-link" onClick={() => setRows((cur) => cur.filter((_, j) => j !== i))}>remove</button>
             ) : <span>&nbsp;</span>}
           </div>
           <div className="field-input">
-            <input placeholder="Solana signature or Ethereum tx hash (0x...)" value={r} onChange={(e) => setRow(i, e.target.value)} aria-label={`Drain transaction ${i + 1}`} />
+            <input placeholder="Solana signature or Ethereum tx hash (0x...)" value={r} onChange={(e) => setRow(i, e.target.value)} aria-label={`Theft transaction ${i + 1}`} />
           </div>
         </div>
       ))}
 
       {rows.length < MAX_DRAINS ? (
         <button className="secondary-action" style={{ width: "100%", marginBottom: 12 }} onClick={() => setRows((cur) => [...cur, ""])}>
-          + Add another drain (same incident) · {rows.length}/{MAX_DRAINS}
+          + Add another transaction (same theft) · {rows.length}/{MAX_DRAINS}
         </button>
       ) : null}
 
       <div className="ramp-disclosure" style={{ marginBottom: 12 }}>
-        One claim per stake. List every drain from the same incident (up to {MAX_DRAINS}): each is matched to
+        One claim per stake. List every transaction from the same theft (up to {MAX_DRAINS}): each is matched to
         your covered wallets, and the loss, the time it happened and your tier are read from the chain,
         never typed in. The total payout never goes above your tier's ceiling.
       </div>
 
       <button className="primary-action" disabled={!valid || running} onClick={submit}>
-        {running ? "Checking the drains..." : "File claim"}
+        {running ? "Checking..." : "File claim"}
       </button>
 
       {error ? (

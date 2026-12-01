@@ -10,18 +10,17 @@ export function AboutSection() {
         <div className="about-body">
           <p>
             <b>Why this exists.</b> Crypto is stolen from wallets every week through phishing, bad approvals and
-            stolen keys, and loans get liquidated on prices that were never real. The people it happens to usually wait
+            stolen keys. The people it happens to usually wait
             weeks for a support team or a committee to decide whether they deserve help, under rules they never got
             to see, and many get nothing. We built SAFU so that whether you get paid back comes from rules you can
             read before anything goes wrong.
           </p>
           <p>
             <b>How it pays.</b> You stake into a shared pool and register the wallets you care about, on any chain
-            the pool covers. If crypto is stolen from one of them through phishing, a bad approval or a stolen key, or
-            a loan in it is liquidated at a price that wasn't real, you file a claim and fixed rules work out the
+            the pool covers. If crypto is stolen from one of them through phishing, a bad approval or a stolen key, you file a claim and fixed rules work out the
             payout. It's automatic: up to 15 times your stake depending on the wallet's tier, and never more than you
             actually lost, paid back to the wallet you staked from. Today SAFU pays back crypto stolen from wallets.
-            Cover for thefts from protocols comes next.
+            Our scanner also detects protocol hacks.
           </p>
           <p>
             <b>How claims get checked.</b> Our scanner reads the theft transaction straight from the chain it happened

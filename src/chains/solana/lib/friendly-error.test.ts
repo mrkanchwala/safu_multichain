@@ -33,13 +33,11 @@ describe("toFriendlyError", () => {
     expect(toFriendlyError({ code: -1, message: "The user closed the modal." }).cancelled).toBe(true);
   });
 
-  it("explains a covered wallet that fails the history floors, with its numbers", () => {
+  it("never echoes history floors back, even if a detail slips through (B50)", () => {
     const tx = toFriendlyError(new Error("WALLET_INELIGIBLE: covered wallet had 8 transactions at the hack; at least 10 are required"));
-    expect(tx.message).toContain("only 8 transactions");
-    expect(tx.message).toContain("at least 10");
-    const age = toFriendlyError(new Error("WALLET_INELIGIBLE: covered wallet was 3d old at the hack; at least 60 days are required"));
-    expect(age.message).toContain("only 3 days old");
-    expect(toFriendlyError(new Error("WALLET_INELIGIBLE: something new")).message).toContain("enough history");
+    expect(tx.message).toContain("enough history");
+    expect(tx.message).not.toMatch(/\d/);
+    expect(toFriendlyError(new Error("WALLET_INELIGIBLE")).message).toContain("enough history");
   });
 
   it("blames our side, not the connection, when the API answers 5xx", () => {

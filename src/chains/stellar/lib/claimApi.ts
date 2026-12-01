@@ -128,8 +128,8 @@ export async function fileClaim(client: AppClient, staker: string, entries: Clai
 // B6 (2026-10-30): "ask first". Checks each drain on its own and files nothing. The user then
 // files only the accepted ones with fileClaim, which the backend re-checks from scratch. Its own
 // message prefix, so this signature can never file a claim. Byte-identical with backend/app.py.
-export type CheckStatus = "accepted" | "not_accepted" | "fix_input" | "try_later";
-export type CheckOutcome = "ready" | "none_accepted" | "fix_input" | "try_later" | "incoherent" | "refused";
+export type CheckStatus = "accepted" | "not_accepted" | "fix_input" | "held" | "try_later";
+export type CheckOutcome = "ready" | "none_accepted" | "fix_input" | "held" | "try_later" | "incoherent" | "refused";
 export type CheckRow = { chain: ChainId; txHash: string; status: CheckStatus; code: string | null };
 export type CheckClaimResult = { outcome: CheckOutcome; results: CheckRow[] };
 
@@ -145,6 +145,18 @@ export async function checkClaim(client: AppClient, staker: string, entries: Cla
       chain: r.chain, txHash: r.tx_hash, status: r.status, code: r.code,
     })),
   };
+}
+
+// Founder 30 Nov: a refused drain can go to a person. Files nothing and changes no verdict: the
+// team gets the drains and the internal reasons, and replies on Telegram. Its own message prefix,
+// so this signature can never file a claim. Byte-identical with backend/app.py.
+export async function requestReview(client: AppClient, staker: string, entries: ClaimEntry[], contact: string): Promise<void> {
+  const clean = entries.map((e) => ({ chain: e.chain, tx_hash: e.txHash.trim() }));
+  const timestamp = Math.floor(Date.now() / 1000);
+  const canon = clean.map((e) => `${e.chain}:${e.tx_hash}`).join(",");
+  const message = `SAFU_CLAIM_REVIEW:v1:${staker}:${canon}:${timestamp}`;
+  await postJson<{ queued: boolean }>("/claim/review-request",
+    { staker, entries: clean, contact: contact.trim(), timestamp, ...(await signFor(client, staker, message)) }, CHECK_MS);
 }
 
 // Covered wallets (ownership proof, 2026-09-23): step 1 registers straight away only on a same-chain
