@@ -14,6 +14,8 @@ import type { ChainAdapter, PoolTab } from "./chains/types";
 
 // The Liquidity tab runs the pool model in web workers: its own chunk, loaded only when opened.
 const Liquidity = lazy(() => import("./shell/liquidity/Liquidity"));
+// The partner page (#integrate): its own chunk, loaded only when opened.
+const Integrate = lazy(() => import("./shell/integrate/Integrate"));
 
 // The four dapp tabs every pool has (2026-09-24); each adapter supplies the panel behind a tab.
 const TABS: { id: PoolTab; label: string }[] = [
@@ -58,6 +60,12 @@ function useHashView(): [View, (v: View) => void] {
 function ExplainerPage({ view, onBack }: { view: View; onBack: () => void }) {
   if (view === "whitepaper") return <Whitepaper onBack={onBack} />;
   if (view === "protocols") return <Protocols onBack={onBack} />;
+  if (view === "integrate")
+    return (
+      <Suspense fallback={null}>
+        <Integrate onBack={onBack} />
+      </Suspense>
+    );
   return <Faq onBack={onBack} />;
 }
 

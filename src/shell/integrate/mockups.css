@@ -1,0 +1,326 @@
+/* "Integrate SAFU" mockups (Mockups.tsx). Own --mk-* palette: neutral, plus the partner accent. */
+
+.mk {
+  --mk-bg: #f4f4f2;
+  --mk-panel: #ffffff;
+  --mk-bar: #ecebe8;
+  --mk-line: #deded9;
+  --mk-line-strong: #c4c4c0;
+  --mk-ink: #141414;
+  --mk-ink-soft: #333330;
+  --mk-ink-muted: #6a6a64;
+  --mk-frame: #1d1d1d;
+  --mk-ok: #1d7a2e;
+  --mk-accent: #4f46e5;
+  --mk-accent-soft: #ecebfc;
+}
+.mk-frames {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 24px;
+}
+.mk figure {
+  margin: 0;
+}
+.mk figcaption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mk-ink-muted);
+  text-align: center;
+  padding: 10px 0 4px;
+}
+.mk-phone {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--mk-bg);
+  color: var(--mk-ink);
+  border: 8px solid var(--mk-frame);
+  border-radius: 36px;
+  padding: 14px 12px 4px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.mk-notch {
+  width: 70px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--mk-frame);
+  margin: -6px auto 12px;
+}
+.mk-app-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mk-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--mk-ink);
+}
+.mk-logo i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--mk-accent);
+  color: var(--mk-panel);
+  font-style: normal;
+  font-size: 12px;
+}
+.mk-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--mk-line-strong);
+}
+.mk-page-title {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.mk-tabbar {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--mk-line);
+  margin: 12px -12px 0;
+  padding: 10px 0 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--mk-ink-muted);
+}
+.mk-tabbar .active,
+.mk-side .active {
+  color: var(--mk-accent);
+}
+.mk-desktop {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+  background: var(--mk-bg);
+  color: var(--mk-ink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mk-chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: var(--mk-bar);
+}
+.mk-chrome i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mk-line-strong);
+}
+.mk-chrome span {
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--mk-panel);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--mk-ink-muted);
+}
+.mk-desk {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+.mk-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px;
+  border-right: 1px solid var(--mk-line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mk-ink-muted);
+}
+.mk-side .mk-logo {
+  margin-bottom: 8px;
+}
+.mk-desk-main {
+  padding: 16px 20px 20px;
+}
+.mk-desk-main .mk-widget {
+  max-width: 340px;
+}
+.mk-desktop figcaption {
+  border-top: 1px solid var(--mk-line);
+}
+
+/* Mockups: the SAFU widget */
+.mk-widget {
+  background: var(--mk-panel);
+  border: 1px solid var(--mk-line);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+}
+.mk-widget-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mk-ink-muted);
+  margin-bottom: 10px;
+}
+.mk-safu {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--mk-ink);
+  color: var(--mk-panel);
+}
+.mk-widget-foot {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--mk-ink-muted);
+}
+.mk-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--mk-bar);
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 12px;
+}
+.mk-tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--mk-ink-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 4px;
+}
+.mk-tabs button.active {
+  background: var(--mk-panel);
+  color: var(--mk-accent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+/* Mockups: widget screens */
+.mk-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 270px;
+  font-size: 12.5px;
+}
+.mk-title {
+  font-weight: 700;
+  font-size: 15px;
+}
+.mk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--mk-accent-soft);
+  border-radius: 10px;
+  padding: 12px;
+}
+.mk-big {
+  font-weight: 700;
+  font-size: 20px;
+}
+.mk-small {
+  color: var(--mk-ink-muted);
+  font-size: 12px;
+}
+.mk-list {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--mk-ink-soft);
+  line-height: 1.5;
+}
+.mk-btn {
+  margin-top: auto;
+  background: var(--mk-accent);
+  color: var(--mk-panel);
+  text-align: center;
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: 700;
+}
+.mk-code,
+.mk-input,
+.mk-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--mk-panel);
+  border: 1px solid var(--mk-line);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.mk-code span:first-child,
+.mk-input {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.mk-row span:first-child {
+  white-space: nowrap;
+}
+.mk-copy {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mk-accent);
+  border: 1px solid var(--mk-line-strong);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.mk-ok {
+  color: var(--mk-ok);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mk-bar {
+  height: 6px;
+  margin-top: 6px;
+  background: var(--mk-panel);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.mk-bar span {
+  display: block;
+  width: 15%;
+  height: 100%;
+  background: var(--mk-accent);
+}
+
+@media (max-width: 720px) {
+  .mk-frames {
+    flex-direction: column;
+    align-items: center;
+  }
+  .mk-desktop {
+    min-width: 0;
+    width: 100%;
+  }
+  .mk-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mk-side {
+    display: none;
+  }
+}

@@ -27,6 +27,9 @@ export function PartnersSection() {
             </div>
           ))}
         </div>
+        <a className="partners-integrate" href="#integrate">
+          Integrate SAFU in your app →
+        </a>
       </div>
     </section>
   );

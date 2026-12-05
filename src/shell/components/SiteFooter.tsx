@@ -34,6 +34,7 @@ export function SiteFooter() {
           <div>
             <h4>SAFU</h4>
             <a href="#protocols">For protocols</a>
+            <a href="#integrate">Integrate SAFU</a>
             <a href={LINKS.site} {...EXT}>
               safustaking.com
             </a>

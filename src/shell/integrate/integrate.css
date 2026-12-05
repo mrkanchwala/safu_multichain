@@ -1,0 +1,226 @@
+/* "Integrate SAFU" (#integrate) page layout. Site tokens only (index.css :root).
+   The technical section lives in tech.css, the mockups in mockups.css. */
+
+/* Calls to action */
+.in-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.in-cta-row .cta-link {
+  margin-top: 0;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.in-ghost {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.in-ghost:hover {
+  border-color: var(--text-muted);
+}
+
+/* What you add */
+.in-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 680px;
+  margin-bottom: 18px;
+}
+.in-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.in-box h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.in-box ol,
+.in-box ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.in-box li + li {
+  margin-top: 6px;
+}
+
+/* Status chips + legend */
+.in-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.in-chip-live {
+  color: var(--brand-success);
+}
+.in-chip-builds {
+  color: var(--brand-warn);
+}
+.in-chip-audit {
+  color: var(--text-muted);
+}
+.in-legend {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  max-width: 720px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.in-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* App type picker */
+.in-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.in-type {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.in-type:hover {
+  color: var(--text);
+}
+.in-type.active {
+  border-color: var(--brand-primary);
+  color: var(--text);
+  background: var(--bg-panel);
+}
+.details-layout .in-note {
+  border-left: 2px solid var(--brand-warn);
+  padding-left: 12px;
+  color: var(--text);
+  font-size: 14px;
+}
+.in-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 720px;
+}
+.in-step {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.in-step-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.in-step-top h3 {
+  font-size: 15px;
+  margin: 0;
+  flex: 1;
+}
+.in-step-n {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brand-primary);
+}
+.details-layout .in-step p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Technical details: the two wallets, then each part */
+.details-layout .in-sub {
+  font-size: 16px;
+  margin: 26px 0 12px;
+}
+.in-wallets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  max-width: 680px;
+  margin-bottom: 20px;
+}
+.in-wallet {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+.in-wallet b {
+  color: var(--text);
+  font-weight: 600;
+}
+.in-wallet span {
+  color: var(--text-muted);
+}
+.in-wallet-stake {
+  border-color: var(--brand-primary);
+}
+.in-arrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brand-primary);
+  white-space: nowrap;
+}
+.in-arrow::after {
+  content: " \2192";
+}
+.in-tech-item .in-step-top h3 {
+  flex: 0 1 auto;
+}
+
+@media (max-width: 720px) {
+  .in-split,
+  .in-steps,
+  .in-wallets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .in-arrow {
+    justify-self: center;
+  }
+  .in-arrow::after {
+    content: " \2193";
+  }
+  .in-types {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .in-type {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}

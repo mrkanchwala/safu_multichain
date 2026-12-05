@@ -9,7 +9,8 @@ export function DetailsLayout({
   onBack,
   children,
 }: {
-  sections: { id: string; label: string }[];
+  /** `sub` indents an entry under the one before it. */
+  sections: { id: string; label: string; sub?: boolean }[];
   cross: { label: string; href: string };
   onBack: () => void;
   children: ReactNode;
@@ -22,7 +23,7 @@ export function DetailsLayout({
         </button>
         <nav>
           {sections.map((s) => (
-            <button key={s.id} onClick={() => document.getElementById(s.id)?.scrollIntoView({ behavior: "smooth" })}>
+            <button key={s.id} className={s.sub ? "sub" : undefined} onClick={() => document.getElementById(s.id)?.scrollIntoView({ behavior: "smooth" })}>
               {s.label}
             </button>
           ))}

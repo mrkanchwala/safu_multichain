@@ -900,6 +900,16 @@ section.partners {
   padding: 44px 0;
   border-top: 1px solid var(--border);
 }
+.partners-integrate {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.partners-integrate:hover {
+  color: var(--text);
+}
 .partners-strip {
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -1163,6 +1173,10 @@ body {
   cursor: pointer;
   font-family: inherit;
   font-size: 13.5px;
+}
+.details-layout aside nav button.sub {
+  padding-left: 14px;
+  font-size: 12.5px;
 }
 .details-layout aside nav button b {
   color: var(--brand-primary);

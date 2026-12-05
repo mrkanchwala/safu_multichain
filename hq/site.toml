@@ -42,12 +42,26 @@ PUBLIC_SCAN_BUSY_TODAY = "Today's free scans are used up. Come back tomorrow."
 BUSY = "The scanner is busy. Try again in a minute."
 SCAN_UNAVAILABLE = "The scanner is unavailable right now. Try again later."
 
+[integrate]
+# "Integrate SAFU" page (#integrate). Rule values shown to partners (new pool rules).
+max_multiple = "15x"
+cover_after = "7 days"
+claim_within = "30 days"
+time_gate = "90 days"
+cooldown = "7 days"
+vesting = "45 days"
+max_covered = "3"
+max_claim_txs = "20"
+proof_window = "30 minutes"
+
 [links]
 feedback = "https://docs.google.com/forms/d/1qD9IrIkfs39Wupaw5y-zvCS46Ppq4JQiIsRgV9D3s80/viewform"
 x = "https://x.com/safu_staking"
 telegram = "https://t.me/+sza3oozmzzJlNzk0"
 linkedin = "https://www.linkedin.com/company/130804154/"
 github = "https://github.com/mrkanchwala"
+calendly = "https://calendly.com/safu_staking/30min"
+telegram_bd = "https://t.me/mtazk"
 bd_intake = "https://docs.google.com/forms/d/e/1FAIpQLSefYrJjgxzJrHJe59U7BFottI7KrQMwgiq_txmShbxBBmWk9w/viewform"
 
 [chains]

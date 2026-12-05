@@ -5,9 +5,21 @@ declare const __SITE__: SiteConfig;
 export interface SiteConfig {
   site: { name: string; url: string; icon: string; walletconnect_project_id: string };
   hero: { headline: string; accent: string; tagline: string };
-  links: { feedback: string; x: string; telegram: string; linkedin: string; github: string; bd_intake: string };
+  links: { feedback: string; x: string; telegram: string; linkedin: string; github: string; bd_intake: string; calendly: string; telegram_bd: string };
   chains: { enabled: string[]; default: string; labels: Record<string, string> };
   scan: ScanCopy;
+  /** "Integrate SAFU" page rule values (hq/site.toml [integrate]). */
+  integrate: {
+    max_multiple: string;
+    cover_after: string;
+    claim_within: string;
+    time_gate: string;
+    cooldown: string;
+    vesting: string;
+    max_covered: string;
+    max_claim_txs: string;
+    proof_window: string;
+  };
   /** Shown partners only (vite.config.ts drops `show = false`), in hq/site.toml order. */
   partners: Partner[];
 }
