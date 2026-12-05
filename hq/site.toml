@@ -107,7 +107,7 @@ show = true # OK + logo from Tuna (SuperteamTR), 19 Nov: red "Türkiye" version
 [[partners]]
 row = "Security partner"
 name = "Hashlock"
-url = "https://hashlock.com"
+url = "https://hashlock.com/audits/safu"
 logo = "/partners/hashlock.svg"
 logo_text = ""
 show = true # official 25 Nov (SDF + SAFU + Hashlock group); primary logo green+white transparent SVG from hashlock.com/brand. Row -> "Audited by" once the report is published (audit starts 30 Nov)
