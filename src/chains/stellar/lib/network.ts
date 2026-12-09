@@ -36,24 +36,12 @@ export const USDC_DECIMALS = 7;
 export const CCTP_CANONICAL_DECIMALS = 6;
 export const MIN_BRIDGEABLE_RAW = 10n ** BigInt(USDC_DECIMALS - CCTP_CANONICAL_DECIMALS);
 
-// Stake bounds -- REAL contract constants, not chosen for the frontend.
-// `stake.rs`: min_stake/max_stake = pool_cap * BPS / 10_000, recomputed live on
-// every call so a pool-cap change takes effect with no re-anchoring step.
-// SET 2026-09-19 : $10 min / $100 max at the $100,000
-// deploy target -- no longer V8's ratio (types.rs comment, verbatim).
-export const MIN_STAKE_BPS = 1; // 0.01% of pool cap -- $10 at a $100,000 pool cap
-export const MAX_STAKE_BPS = 10; // 0.1% of pool cap -- $100 at a $100,000 pool cap
-export const STAKE_BPS_DENOMINATOR = 10_000;
-
-// Pool cap: read live from the contract (instance storage `PoolCap`, reads.ts readStakeBounds), so the
-// Stake tab follows a set_pool_cap. The pool file's value is only the fallback before the pool is deployed.
-export const POOL_CAP_FALLBACK_USDC = POOL.pool.cap_usdc;
+// The pool's fixed units (types.rs consts, not settings: no get_setting answers them; settings.test.ts checks
+// them against the source). Stake bounds, pool cap and periods are live settings: settings.ts.
+export const BPS_DENOMINATOR = 10_000;
+export const LEDGERS_PER_DAY = 17_280;
 
 export type StakeBounds = { cap: number; min: number; max: number };
-/** stake.rs: min/max stake = pool cap x BPS / 10_000. */
-export const stakeBoundsFor = (cap: number): StakeBounds => ({
-  cap, min: (cap * MIN_STAKE_BPS) / STAKE_BPS_DENOMINATOR, max: (cap * MAX_STAKE_BPS) / STAKE_BPS_DENOMINATOR,
-});
 
 // Mirrors types.rs's YIELD_INDEX_PRECISION exactly (A7, 2026-09-18) -- the
 // 1.0x starting value for the yield-index ratio, needed here to render

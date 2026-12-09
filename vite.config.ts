@@ -28,7 +28,7 @@ const SITE_KEYS = {
   site: ['name', 'url', 'icon', 'walletconnect_project_id'],
   hero: ['headline', 'accent', 'tagline'],
   links: ['feedback', 'x', 'telegram', 'linkedin', 'github', 'bd_intake', 'calendly', 'telegram_bd'],
-  integrate: ['max_multiple', 'cover_after', 'claim_within', 'time_gate', 'cooldown', 'vesting', 'max_covered', 'max_claim_txs', 'proof_window'],
+  integrate: ['cover_after', 'max_covered', 'max_claim_txs', 'proof_window'],
   chains: ['enabled', 'default'],
   scan: ['label', 'placeholder', 'button', 'button_running', 'protocol_open', 'protocol_close', 'protocol_placeholder',
     'small_print', 'yes', 'no', 'unsure', 'cover_line', 'protocol_note', 'protocol_link', 'errors'],

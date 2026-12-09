@@ -27,6 +27,7 @@ import {
 import type { CoveredWallet, MyStake } from "../lib/reads";
 import { CHAINS, MIN_BRIDGEABLE_RAW, YIELD_INDEX_PRECISION } from "../lib/network";
 import { useStakeBounds } from "../lib/useStakeBounds";
+import { SITE } from "../../../shell/lib/site";
 import type { ChainId } from "../lib/network";
 import { useStaker } from "../lib/useStaker";
 import { useTick } from "../../../shell/lib/useTick";
@@ -39,7 +40,7 @@ import { TxStatus } from "./TxStatus";
 //                      relayer finishes it on Stellar, where the wallet's own safu-account stakes.
 // Covered wallets use the ownership proof (2026-09-23): add -> send the shown amount from that
 // wallet to itself -> "Sent" -> registered. The covered-wallet cap (3) matches registry.py.
-const MAX_COVERED_WALLETS = 3;
+const MAX_COVERED_WALLETS = Number(SITE.integrate.max_covered);
 
 function yieldStripPct(withdrawable: bigint, principal: bigint): string {
   if (principal <= 0n) return "0.0000";

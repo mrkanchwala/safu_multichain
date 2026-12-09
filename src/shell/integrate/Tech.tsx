@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { POOL } from "../../chains/stellar/lib/pool";
 import { LINKS } from "../lib/links";
-import { CONTRACT_LABEL, FLOW, OPTIONS, SPECS, type Status, STATUS } from "./content";
+import { CONTRACT_LABEL, flow, OPTIONS, SPECS, type Status, STATUS } from "./content";
+import { usePoolRuleText } from "./rules";
 import "./tech.css";
 
 export function Chip({ status, label }: { status: Status; label?: string }) {
@@ -43,6 +44,7 @@ export function Specs() {
 }
 
 export function Flow() {
+  const FLOW = flow(usePoolRuleText());
   const [active, setActive] = useState(FLOW[0].name);
   const step = FLOW.find((f) => f.name === active) ?? FLOW[0];
   return (

@@ -10,12 +10,7 @@ export interface SiteConfig {
   scan: ScanCopy;
   /** "Integrate SAFU" page rule values (hq/site.toml [integrate]). */
   integrate: {
-    max_multiple: string;
     cover_after: string;
-    claim_within: string;
-    time_gate: string;
-    cooldown: string;
-    vesting: string;
     max_covered: string;
     max_claim_txs: string;
     proof_window: string;

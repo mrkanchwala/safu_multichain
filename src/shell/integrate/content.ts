@@ -1,7 +1,9 @@
 // Copy for the "Integrate SAFU" page (#integrate). Only statements we are sure of: every step and
-// every technical item carries a status. Rule values come from hq/site.toml [integrate].
+// every technical item carries a status. Rule values SAFU's backend decides come from hq/site.toml [integrate];
+// the ones the pool decides are read live (rules.ts) and passed in.
 // Copy source: research-ops outputs/2026-12-05_content-safu-integrate-page.md.
 import { SITE } from "../lib/site";
+import type { PoolRuleText } from "./rules";
 
 export const RULES = SITE.integrate;
 
@@ -96,7 +98,7 @@ export const SPECS: { k: string; v: string; status: Status }[] = [
 /** One step of the technical flow: who signs, the calls (shown as code) and the rules. */
 export type FlowStep = { name: string; status: Status; signer: string; code: string; notes: string[] };
 
-export const FLOW: FlowStep[] = [
+export const flow = (pool: PoolRuleText): FlowStep[] => [
   {
     name: "Stake",
     status: "live",
@@ -136,7 +138,7 @@ POST /claim
 { staker, chain, tx_hash, timestamp, signature }
 // SAFU checks it, then files: pool.submit_claim(...)`,
     notes: [
-      `Up to ${RULES.max_claim_txs} theft transactions per claim, filed within ${RULES.claim_within}.`,
+      `Up to ${RULES.max_claim_txs} theft transactions per claim, filed within ${pool.claim_within}.`,
       "SAFU matches the transaction to the user's covered wallet itself.",
     ],
   },
@@ -145,11 +147,11 @@ POST /claim
     status: "audit",
     signer: "The staking wallet",
     code: `pool.approve_claim(claim_id)
-// once the stake is ${RULES.time_gate} old
+// once the stake is ${pool.time_gate} old
 
 pool.claim_stream(claim_id, beneficiary)
 // call again as more becomes available`,
-    notes: [`A wait of ${RULES.cooldown}, then the payout becomes available bit by bit over ${RULES.vesting}.`],
+    notes: [`A wait of ${pool.cooldown}, then the payout becomes available bit by bit over ${pool.vesting}.`],
   },
   {
     name: "Status",

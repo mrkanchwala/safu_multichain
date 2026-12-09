@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { APP_TYPES, FLOW, OPTIONS, SECTIONS, SPECS, STATUS, STEPS } from "./content";
+import { APP_TYPES, flow, OPTIONS, SECTIONS, SPECS, STATUS, STEPS } from "./content";
+
+/** Pool values as the live read gives them; deliberately not the launch numbers. */
+const FLOW = flow({ max_multiple: "12x", claim_within: "21 days", time_gate: "120 days", cooldown: "10 days", vesting: "60 days" });
 
 describe("integrate page content", () => {
   it("gives every app type the four steps, in order", () => {
@@ -17,6 +20,10 @@ describe("integrate page content", () => {
   });
   it("covers the four steps in the technical flow, in order", () => {
     expect(FLOW.slice(0, STEPS.length).map((f) => f.name)).toEqual([...STEPS]);
+  });
+  it("states the pool's live values, not typed-in ones", () => {
+    const text = FLOW.flatMap((f) => [f.code, ...f.notes]).join(" ");
+    for (const v of ["21 days", "120 days", "10 days", "60 days"]) expect(text).toContain(v);
   });
   it("never shows a missing rule value", () => {
     const text = [

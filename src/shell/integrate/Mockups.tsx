@@ -3,9 +3,11 @@
 // takes the partner's accent colour (--mk-accent). Both frames share one selected tab.
 import { useState, type ComponentType } from "react";
 import { RULES, STEPS, type StepName } from "./content";
+import { usePoolRuleText } from "./rules";
 import "./mockups.css";
 
 function StakeScreen() {
+  const pool = usePoolRuleText();
   return (
     <div className="mk-screen">
       <div className="mk-title">Protect your wallets</div>
@@ -15,7 +17,7 @@ function StakeScreen() {
       </div>
       <ul className="mk-list">
         <li>Covers up to {RULES.max_covered} wallets</li>
-        <li>Code pays up to {RULES.max_multiple} your stake if crypto is stolen</li>
+        <li>Code pays up to {pool.max_multiple} your stake if crypto is stolen</li>
       </ul>
       <div className="mk-btn">Stake and protect</div>
     </div>

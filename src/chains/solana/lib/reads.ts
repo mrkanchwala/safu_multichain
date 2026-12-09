@@ -111,13 +111,7 @@ export function parseSol(s: string): bigint | null {
   return BigInt(m[1] || "0") * LAMPORTS + BigInt((m[2] || "").padEnd(9, "0"));
 }
 
-export function fmtDuration(secs: number): string {
-  const s = Math.max(0, Math.round(secs));
-  if (s < 120) return `${s} seconds`;
-  if (s < 7200) return `${Math.round(s / 60)} minutes`;
-  if (s < 172800) return `${Math.round(s / 3600)} hours`;
-  return `${Math.round(s / 86400)} days`;
-}
+export { fmtDuration } from "../../../shell/lib/duration";
 
 /** How many covered wallets the program holds for this staker (StakerWallets.count; 0 before the first).
  *  The real count for the Stake tab's status, in any browser. The registry writer puts each wallet on-chain

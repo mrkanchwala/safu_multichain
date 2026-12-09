@@ -6,6 +6,7 @@ import { DetailsLayout } from "../components/DetailsLayout";
 import { LINKS } from "../lib/links";
 import { APP_TYPES, COVERED_CHAINS, RULES, SECTIONS, STATUS, type Status } from "./content";
 import { Mockups } from "./Mockups";
+import { usePoolRuleText } from "./rules";
 import { Chip, Flow, Options, Specs, Trust } from "./Tech";
 import "./integrate.css";
 
@@ -83,6 +84,7 @@ function WalletModel() {
 }
 
 function Hero() {
+  const pool = usePoolRuleText();
   const toTypes = () => document.getElementById("in-types")?.scrollIntoView({ behavior: "smooth" });
   return (
     <div className="wp-head">
@@ -90,7 +92,7 @@ function Hero() {
       <h1>Theft cover inside your app</h1>
       <div className="sub-line">
         Your users stake once and protect up to {RULES.max_covered} wallets on {COVERED_CHAINS}. If crypto is
-        stolen from one of them, code pays up to {RULES.max_multiple} their stake, and they collect the payout in
+        stolen from one of them, code pays up to {pool.max_multiple} their stake, and they collect the payout in
         your app.
       </div>
       <div className="in-cta-row">

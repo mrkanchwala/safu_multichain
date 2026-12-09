@@ -1,6 +1,8 @@
-import { POOL_CAP_FALLBACK_USDC, USDC_DECIMALS, stakeBoundsFor } from "./network";
+import { BPS_DENOMINATOR, USDC_DECIMALS } from "./network";
 import type { StakeBounds } from "./network";
-import { addr, bytesn32, hexFromBytes, isLive, poolId, readContract, readInstanceValue } from "./soroban";
+import { addr, bytesn32, hexFromBytes, isLive, poolId, readContract } from "./soroban";
+import { readStakeSettings } from "./settings";
+import { sharedRead } from "./useLiveRead";
 
 // WIRED TO THE LIVE POOL, 2026-09-19 (after the pool-read fix) -- these used to be Stage 1
 // stubs returning fixed dummy values regardless of real chain state, a leftover
@@ -225,23 +227,19 @@ export function toRaw(ui: number, decimals: number): bigint {
 
 /** Stake limits from the pool's live cap (instance storage; the contract has no getter for it). Before the
  *  pool is deployed, the pool file's cap. Throws on a failed read: callers never stake on a guessed limit. */
+/** stake.rs: min/max stake = pool cap x bps / BPS_DENOMINATOR, all three live settings. No pool, no limits:
+ *  nothing then claims a number, and staking stays off. */
 export async function readStakeBounds(): Promise<StakeBounds> {
-  if (!isLive()) return stakeBoundsFor(POOL_CAP_FALLBACK_USDC);
-  const raw = await readInstanceValue<bigint>(poolId(), "PoolCap");
-  if (raw === undefined) throw new Error("Couldn't read the pool's limits. Try again in a moment.");
-  return stakeBoundsFor(fromRaw(BigInt(raw), USDC_DECIMALS));
+  if (!isLive()) throw new Error("Couldn't read the pool's limits. Try again in a moment.");
+  const { cap, minBps, maxBps } = await readStakeSettings();
+  const usdc = (raw: bigint) => fromRaw(raw, USDC_DECIMALS);
+  const bps = BigInt(BPS_DENOMINATOR);
+  return { cap: usdc(cap), min: usdc((cap * minBps) / bps), max: usdc((cap * maxBps) / bps) };
 }
 
-// One read per page for the display (numbers section + Stake tab share it, CIE 16 Nov). A failed read is
-// dropped so the next call reads again. The stake send itself always calls readStakeBounds() fresh.
-let shownBounds: Promise<StakeBounds> | null = null;
-export function readStakeBoundsShared(): Promise<StakeBounds> {
-  shownBounds ??= readStakeBounds().catch((e) => {
-    shownBounds = null;
-    throw e;
-  });
-  return shownBounds;
-}
+// One read per page for the display (numbers section + Stake tab share it, CIE 16 Nov).
+// The stake send itself always calls readStakeBounds() fresh.
+export const readStakeBoundsShared = sharedRead(readStakeBounds);
 
 export const fmtUsdc = (raw: bigint) => fromRaw(raw, USDC_DECIMALS).toFixed(2);
 
