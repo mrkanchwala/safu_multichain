@@ -1,16 +1,15 @@
 {
   "cluster": "devnet",
   "rpcUrl": "https://api.devnet.solana.com",
-  "siteRpcPath": "/api/solana/rpc",
-  "poolCapLamports": 50000000000,
-  "computeUnitLimit": 200000,
-  "crankMinLamports": 10000000,
-  "marinade": {
-    "program": "MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD",
-    "state": "8szGkuLTAux9XMgZ2vtY39jVSowEcpBfFfD8hXSEqdGC",
-    "msolMint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So"
+  "siteRpcPath": "/rpc",
+  "usdcMint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "stellarForwarder": "CA66Q2WFBND6V4UEB7RD4SAXSVIWMD6RA4X3U32ELVFGXV5PJK4T4VSZ",
+  "irisUrl": "https://iris-api-sandbox.circle.com/v2/messages",
+  "poolCapUsdc": 100000000000,
+  "computeUnitLimit": 400000,
+  "maxComputeUnitPrice": 100000,
+  "drainTestMints": {
+    "usdc": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
   },
-  "apiBase": "/api/solana",
-  "explorerTx": "https://explorer.solana.com/tx/{tx}?cluster=devnet",
-  "_note": "Solana side of safustaking.com (B42, 16 Nov): the live Colosseum devnet SOL pool. ONE file for the site build (vite.config.ts) and its claim API (backend/solana_pool.py, shipped by deploy_colosseum.sh). Paths sit under /api/solana (nginx -> colosseum-app :8002). Program id + rule numbers come from config/solana.idl.json, never from here."
+  "_note": "Deploy values only. Program id comes from the IDL (config/solana.idl.json `address`: the USDC pool at safu_solana tag audit-freeze-2026-11-18, built by its CI); every rule number comes from the IDL constants. `usdcMint`: Circle's USDC on this cluster (classic SPL Token, 6 decimals; `initialize` refuses anything else). `poolCapUsdc`: USDC base units, same cap as the Stellar pool ($100,000). `siteRpcPath`: the deployed site reads the chain through the claim API (/rpc, server-side provider failover); `rpcUrl` is for tools and local dev. `stellarForwarder`: Circle's CctpForwarder contract on Stellar for this cluster (testnet for devnet/localnet; mainnet CBZL2IH7F6BIDAA3WBNXYKIXSATJGMSW7K5P5MJ6STX5RXN47TZJDF5T), from developers.circle.com/cctp/references/stellar-contracts. `irisUrl`: Circle's attestation API for this cluster (sandbox for devnet/localnet; mainnet https://iris-api.circle.com/v2/messages); the CCTP relayer appends /<source domain>. `relayLookupTable` (set once created by `python -m backend.solana_relay lookup-table`): the relayer's address lookup table. `maxComputeUnitPrice`: the highest priority fee a transaction from the backend or the site pays, micro-lamports per compute unit (the recent fee level, capped here)."
 }
