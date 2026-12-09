@@ -128,4 +128,9 @@ describe("toFriendlyError", () => {
     const result = toFriendlyError(new Error("Request failed (400): CHALLENGE_EXPIRED: this check expired; add the wallet again for a new amount"));
     expect(result.message).toBe("This check expired. Add the wallet again to get a new amount.");
   });
+
+  it("names the staking wallet refused as its own covered wallet (9 Dec)", () => {
+    const result = toFriendlyError(new Error("Request failed (400): STAKER_WALLET: a covered wallet can't be the staking wallet"));
+    expect(result.message).toBe("A covered wallet can't be your staking wallet. Stake from a separate wallet and cover the ones that hold your money.");
+  });
 });

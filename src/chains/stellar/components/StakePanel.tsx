@@ -4,7 +4,7 @@ import { useAction, useClient } from "../lib/client";
 import type { AppClient } from "../lib/client";
 import { claimStakerYield, stake, withdrawStake } from "../lib/actions";
 import { addCoveredWallet, confirmCoveredWallet, countCoveredWallets, listMyCoveredWallets } from "../lib/claimApi";
-import { walletChainMismatch } from "../lib/wallet-chain";
+import { isStakingWallet, walletChainMismatch } from "../lib/wallet-chain";
 import type { CoveredWalletResponse, CoveredWalletTail } from "../lib/claimApi";
 import {
   AddAnotherLink, AddWalletForm, CopyButton, CoverFoldedStep, CoverLockedStep, CoverOpenStep, ProofBox, StakeDoneStep,
@@ -234,9 +234,7 @@ export function StakePanel() {
     if (!newWallet.trim()) return setWalletMsg("Enter a wallet address.");
     const mismatch = walletChainMismatch(newChain, newWallet);
     if (mismatch) return setWalletMsg(mismatch);
-    if (newChain === "stellar" && newWallet.trim() === staker) {
-      return setWalletMsg("A covered wallet can't be the same as your staking wallet.");
-    }
+    if (isStakingWallet(newWallet, [staker, client.address])) return setWalletMsg(toFriendlyError(new Error("STAKER_WALLET")).message);
     setWalletBusy(true);
     try {
       const r = await addCoveredWallet(client, staker, newChain, newWallet.trim());

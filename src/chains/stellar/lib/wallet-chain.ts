@@ -25,3 +25,14 @@ export function walletChainMismatch(chain: ChainId, wallet: string): string | nu
   if (found === null) return `That isn't a valid ${label(chain)} address.`;
   return `That's a ${label(found)} address, so pick ${label(found)} above.`;
 }
+
+/**
+ * True if `wallet` is a wallet that stakes: the staker, or for a cross-chain staker the EVM or
+ * Solana wallet that signs for its safu-account. A covered wallet never is (founder 9 Dec); the
+ * backend refuses it too. Only EVM addresses ignore case.
+ */
+export function isStakingWallet(wallet: string, own: readonly (string | null | undefined)[]): boolean {
+  const key = (w: string) => (/^0x/i.test(w) ? w.toLowerCase() : w);
+  const mine = key(wallet.trim());
+  return own.some((o) => !!o && key(o.trim()) === mine);
+}

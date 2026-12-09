@@ -122,6 +122,8 @@ const ACTION_HINTS: Record<string, string> = {
   CHALLENGE_EXPIRED: "This check expired. Add the wallet again to get a new amount.",
   TooManyWallets: "You've already added the most wallets you can cover. Remove one before adding another.",
   WalletTaken: "This wallet is already covered by someone else.",
+  STAKER_WALLET:
+    "A covered wallet can't be your staking wallet. Stake from a separate wallet and cover the ones that hold your money.",
   WRONG_CHAIN: "That address doesn't match the chain you picked, so check the chain above.",
   "already covered by another staker": "This wallet is already covered by someone else.",
   "one of your covered wallets": "That address is one of your covered wallets, so choose a different one.",

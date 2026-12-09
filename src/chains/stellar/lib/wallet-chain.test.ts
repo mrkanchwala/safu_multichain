@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Keypair } from "@stellar/stellar-sdk";
-import { addressChain, walletChainMismatch } from "./wallet-chain";
+import { addressChain, isStakingWallet, walletChainMismatch } from "./wallet-chain";
 import { CHAINS, EVM_CHAIN_KEY } from "./network";
 
 const SOL = "7R8GYzEM7tGcKCVgc6Wdi5yQv4TuB1mFke7fh9fbFYjf";
@@ -31,5 +31,24 @@ describe("walletChainMismatch", () => {
       expect(addressChain(w)).toBeNull();
       expect(walletChainMismatch("solana", w)).toMatch(/^That isn't a valid/);
     }
+  });
+});
+
+describe("isStakingWallet", () => {
+  it("catches the staking wallet itself, on its own chain", () => {
+    expect(isStakingWallet(XLM, [XLM])).toBe(true);
+    expect(isStakingWallet(` ${XLM} `, [XLM])).toBe(true);
+  });
+
+  it("catches a cross-chain staker's own EVM or Solana wallet (the one that signs)", () => {
+    const account = "C" + "A".repeat(55);
+    expect(isStakingWallet(EVM.toLowerCase(), [account, EVM])).toBe(true);
+    expect(isStakingWallet(SOL, [account, SOL])).toBe(true);
+  });
+
+  it("lets any other wallet through", () => {
+    expect(isStakingWallet(SOL, [XLM, EVM])).toBe(false);
+    expect(isStakingWallet(SOL.toLowerCase(), [SOL])).toBe(false); // Solana case is part of the address
+    expect(isStakingWallet(XLM, [null, undefined, ""])).toBe(false);
   });
 });
