@@ -2,6 +2,7 @@
 // every technical item carries a status. Rule values SAFU's backend decides come from hq/site.toml [integrate];
 // the ones the pool decides are read live (rules.ts) and passed in.
 // Copy source: research-ops outputs/2026-12-05_content-safu-integrate-page.md.
+import { LINKS } from "../lib/links";
 import { SITE } from "../lib/site";
 import type { PoolRuleText } from "./rules";
 
@@ -62,16 +63,6 @@ export const APP_TYPES: AppType[] = [
       { name: "Cover", status: "live", d: `Up to ${RULES.max_covered} wallets where they keep larger amounts, each with a send to itself.` },
       { name: "Claim", status: "live", d: "They tap “Crypto stolen?” in your app and confirm the theft transaction." },
       { name: "Payout", status: "live", d: "They approve and collect with the staking wallet." },
-    ],
-  },
-  {
-    id: "multisig",
-    label: "Team multisig or treasury",
-    steps: [
-      { name: "Stake", status: "builds", d: "A Stellar multisig account stakes through your usual approval flow." },
-      { name: "Cover", status: "live", d: `Up to ${RULES.max_covered} signer wallets, each with a send to itself.` },
-      { name: "Claim", status: "builds", d: "The team files the claim from the multisig." },
-      { name: "Payout", status: "builds", d: "Approving and collecting go through the same approval flow, and the money lands in the multisig." },
     ],
   },
   {
@@ -164,22 +155,30 @@ registry.is_covered(...)`,
   },
 ];
 
-/** The three ways to build it. */
-export const OPTIONS: { t: string; status: Status; d: string }[] = [
+/** The three ways to build it. Links go to the testnet sandbox and the API reference (hq/site.toml [links]). */
+export type BuildOption = { t: string; status: Status; d: string; links: { label: string; href: string }[] };
+
+export const OPTIONS: BuildOption[] = [
   {
     t: "Drop-in widget",
-    status: "builds",
-    d: "Put the SAFU widget on a Protect screen. It shows the four steps in your colours and hands each transaction to your app to sign.",
+    status: "audit",
+    d: "Put the SAFU widget on a Protect screen. It shows the four steps in your colours and hands each transaction to your app to sign. Try it on Stellar testnet today.",
+    links: [
+      { label: "Desktop demo", href: LINKS.sandboxWeb },
+      { label: "Phone demo", href: LINKS.sandboxPhone },
+    ],
   },
   {
     t: "Your own screens",
-    status: "builds",
-    d: "Build the screens yourself on SAFU's open partner API and SDK, with no approval needed.",
+    status: "audit",
+    d: "Build the screens yourself with SAFU's open partner SDK and API, with no approval needed. The SDK checks every transaction the API prepares before your app signs it.",
+    links: [{ label: "API reference", href: LINKS.apiDocs }],
   },
   {
     t: "Direct calls",
     status: "live",
     d: "Call the contracts and the SAFU API shown here from your own code, the same calls safustaking.com makes today.",
+    links: [],
   },
 ];
 

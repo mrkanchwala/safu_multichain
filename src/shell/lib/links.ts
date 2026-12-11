@@ -11,6 +11,9 @@ export const LINKS = {
   bdIntake: SITE.links.bd_intake,
   calendly: SITE.links.calendly,
   telegramBd: SITE.links.telegram_bd,
+  sandboxWeb: SITE.links.sandbox_web,
+  sandboxPhone: SITE.links.sandbox_phone,
+  apiDocs: SITE.links.api_docs,
 } as const;
 
 // Hash routes: the FAQ and the whitepaper get their own URL so they can be shared.
