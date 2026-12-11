@@ -130,6 +130,15 @@ export function Options() {
             <Chip status={o.status} />
           </div>
           <p>{o.d}</p>
+          {o.links.length ? (
+            <p className="tx-links">
+              {o.links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                </a>
+              ))}
+            </p>
+          ) : null}
         </div>
       ))}
     </div>
