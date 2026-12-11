@@ -12,7 +12,8 @@ export const LINKS = {
   calendly: SITE.links.calendly,
   telegramBd: SITE.links.telegram_bd,
   sandboxWeb: SITE.links.sandbox_web,
-  sandboxPhone: SITE.links.sandbox_phone,
+  sdkKit: SITE.links.sdk_kit,
+  sdkWidget: SITE.links.sdk_widget,
   apiDocs: SITE.links.api_docs,
 } as const;
 

@@ -205,6 +205,9 @@
 .tx-links a {
   color: var(--brand-primary);
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* phone tap target */
 }
 .tx-links a:hover {
   text-decoration: underline;
@@ -222,7 +225,7 @@
   }
   .tx-tabs {
     flex-direction: row;
-    overflow-x: auto;
+    flex-wrap: wrap; /* every step visible, no hidden sideways scroll */
     border-right: none;
     border-bottom: 1px solid var(--border);
   }

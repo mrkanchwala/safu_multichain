@@ -71,7 +71,7 @@
 .in-chip-live {
   color: var(--brand-success);
 }
-.in-chip-builds {
+.in-chip-testnet {
   color: var(--brand-warn);
 }
 .in-chip-audit {

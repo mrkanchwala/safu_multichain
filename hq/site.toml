@@ -62,10 +62,12 @@ linkedin = "https://www.linkedin.com/company/130804154/"
 github = "https://github.com/mrkanchwala"
 calendly = "https://calendly.com/safu_staking/30min"
 telegram_bd = "https://t.me/mtazk"
-# Partner sandbox (Stellar testnet): the widget in a desktop and a phone app, and the partner API reference.
+# Partner sandbox (Stellar testnet): the widget in a demo app, the partner API reference, and the
+# testnet SDK + widget as npm tarballs (`npm install <url>`; safu partner_sandbox/deploy/pack_sdk.sh).
 sandbox_web = "https://sandbox.safustaking.com/web/"
-sandbox_phone = "https://sandbox.safustaking.com/phone/"
-api_docs = "https://sandbox.safustaking.com/partner/v1/docs"
+api_docs = "https://sandbox.safustaking.com/web/docs/"
+sdk_kit = "https://sandbox.safustaking.com/web/sdk/safu-partner-kit-0.1.0.tgz"
+sdk_widget = "https://sandbox.safustaking.com/web/sdk/safu-partner-widget-0.1.0.tgz"
 bd_intake = "https://docs.google.com/forms/d/e/1FAIpQLSefYrJjgxzJrHJe59U7BFottI7KrQMwgiq_txmShbxBBmWk9w/viewform"
 
 [chains]
