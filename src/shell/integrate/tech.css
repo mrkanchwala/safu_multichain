@@ -140,12 +140,74 @@
   background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 16px 18px;
-}
-.tx-option .in-step-top {
+  padding: 18px;
+  display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 8px;
+}
+.tx-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.details-layout .tx-option h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.details-layout .tx-option .tx-fit {
+  color: var(--brand-primary);
+  font-weight: 600;
+  font-size: 13px;
+}
+/* Actions sit at the bottom of every card, so the three rows line up. */
+.tx-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column; /* narrow cards: button full width, link under it, same on all three */
+  align-items: stretch;
+  gap: 4px;
+}
+.tx-actions > * {
+  justify-content: center;
+}
+/* Room for a button and a link on every card, so the three buttons line up. */
+@media (min-width: 721px) {
+  .tx-actions {
+    min-height: 107px;
+    justify-content: flex-start;
+  }
+}
+.tx-btn,
+.tx-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* phone tap target */
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tx-btn {
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--brand-primary);
+  color: #0a0a0a; /* the site's CTA pair (.cta-link): dark on red reads at 5:1+ */
+}
+.tx-btn:hover {
+  filter: brightness(1.08);
+}
+.tx-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .tx-signer .in-chip {
   display: none;
@@ -249,5 +311,10 @@
   .tx-options,
   .tx-trust {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .tx-actions {
+    flex-direction: row; /* one card per row: button and link side by side */
+    align-items: center;
+    gap: 8px 16px;
   }
 }

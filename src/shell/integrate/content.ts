@@ -154,14 +154,19 @@ registry.is_covered(...)`,
 ];
 
 /** The three ways to build it. Links go to the testnet sandbox and the API reference (hq/site.toml [links]). */
-export type BuildOption = { t: string; status: Status; d: string; links: { label: string; href: string }[] };
+/** A card's action: a link out (href) or a jump to a section of this page (section id). */
+export type BuildAction = { label: string; href?: string; section?: string };
+export type BuildOption = { t: string; status: Status; fit: string; d: string; actions: BuildAction[] };
 
+/** The three ways to build it. The first action is the card's button, the second a plain link.
+ *  Links go to the testnet sandbox, its API reference and the SDK tarballs (hq/site.toml [links]). */
 export const OPTIONS: BuildOption[] = [
   {
     t: "Drop-in widget",
     status: "testnet",
+    fit: "Fastest: no screens to build",
     d: "Put the SAFU widget on a Protect screen. It shows the four steps in your colours and hands each transaction to your app to sign.",
-    links: [
+    actions: [
       { label: "Try the widget", href: LINKS.sandboxWeb },
       { label: "Download", href: LINKS.sdkWidget },
     ],
@@ -169,8 +174,9 @@ export const OPTIONS: BuildOption[] = [
   {
     t: "Your own screens",
     status: "testnet",
-    d: "Build the screens yourself with SAFU's open partner SDK and API, with no approval needed. The SDK checks every transaction the API prepares before your app signs it.",
-    links: [
+    fit: "Your design, SAFU's checks",
+    d: "Build the screens with SAFU's open SDK and API, no approval needed. The SDK checks every transaction before your app signs it.",
+    actions: [
       { label: "API reference", href: LINKS.apiDocs },
       { label: "Download the SDK", href: LINKS.sdkKit },
     ],
@@ -178,8 +184,9 @@ export const OPTIONS: BuildOption[] = [
   {
     t: "Direct calls",
     status: "live",
-    d: "Call the contracts and the SAFU API shown here from your own code, the same calls safustaking.com makes today.",
-    links: [],
+    fit: "Full control, nothing to install",
+    d: "Call the contracts and the SAFU API from your own code, the same calls safustaking.com makes today.",
+    actions: [{ label: "See the calls", section: "in-calls" }],
   },
 ];
 

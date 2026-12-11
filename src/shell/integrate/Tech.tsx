@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { POOL } from "../../chains/stellar/lib/pool";
 import { LINKS } from "../lib/links";
-import { CONTRACT_LABEL, FLOW, OPTIONS, SPECS, type Status, STATUS } from "./content";
+import { type BuildAction, CONTRACT_LABEL, FLOW, OPTIONS, SPECS, type Status, STATUS } from "./content";
 import "./tech.css";
 
 export function Chip({ status, label }: { status: Status; label?: string }) {
@@ -123,24 +123,40 @@ export function Trust() {
 export function Options() {
   return (
     <div className="tx-options">
-      {OPTIONS.map((o) => (
+      {OPTIONS.map((o, i) => (
         <div className="tx-option" key={o.t}>
-          <div className="in-step-top">
-            <h3>{o.t}</h3>
+          <div className="tx-option-top">
+            <span className="tx-n">{String(i + 1).padStart(2, "0")}</span>
             <Chip status={o.status} />
           </div>
+          <h3>{o.t}</h3>
+          <p className="tx-fit">{o.fit}</p>
           <p>{o.d}</p>
-          {o.links.length ? (
-            <p className="tx-links">
-              {o.links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label}
-                </a>
-              ))}
-            </p>
-          ) : null}
+          <div className="tx-actions">
+            {o.actions.map((a, j) => (
+              <Action key={a.label} action={a} primary={j === 0} />
+            ))}
+          </div>
         </div>
       ))}
     </div>
+  );
+}
+
+/** The card's button (first action) or plain link. A section jump scrolls: the page lives under a hash route. */
+function Action({ action, primary }: { action: BuildAction; primary: boolean }) {
+  const className = primary ? "tx-btn" : "tx-link";
+  if (action.section) {
+    const go = () => document.getElementById(action.section!)?.scrollIntoView({ behavior: "smooth" });
+    return (
+      <button type="button" className={className} onClick={go}>
+        {action.label}
+      </button>
+    );
+  }
+  return (
+    <a className={className} href={action.href} target="_blank" rel="noopener noreferrer">
+      {action.label}
+    </a>
   );
 }
